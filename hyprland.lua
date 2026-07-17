@@ -18,8 +18,7 @@ hl.monitor({
 	output = "eDP-1",
 	mode = "highrr",
 	position = "auto",
-	scale = 1.2,
-	bitdepth = 10,
+	scale = 1.0,
 })
 
 hl.monitor({
@@ -27,7 +26,6 @@ hl.monitor({
 	mode = "highrr",
 	position = "auto-right",
 	scale = 1,
-	bitdepth = 10,
 })
 
 hl.monitor({
@@ -45,20 +43,9 @@ hl.monitor({
 local terminal = "uwsm app -- kitty"
 local fileManager = "uwsm app -- nautilus"
 local menu = "uwsm app -- hyprlauncher"
-local browser = "uwsm app -- google-chrome-stable"
+local browser = "uwsm app -- google-chrome-stable --enable-features=UseOzonePlatform --ozone-platform=wayland --enable-gpu-rasterization --enable-zero-copy --disable-lcd-text --disable-features=VizDisplayCompositor"
 
--------------------
----- AUTOSTART ----
--------------------
--- See https://wiki.hypr.land/Configuring/Basics/Autostart/
-
--- Autostart necessary processes (like notifications daemons, status bars, etc.)
--- Or execute your favorite apps at launch like this:
---
-hl.on("hyprland.start", function()
-	hl.exec_cmd("uwsm app -- nm-applet")
-	hl.exec_cmd("uwsm app -- waypaper --restore")
-end)
+require("autostart")
 
 -------------------------------
 ---- ENVIRONMENT VARIABLES ----
@@ -71,7 +58,7 @@ hl.env("HYPRCURSOR_SIZE", "24")
 
 hl.env("LIBVA_DRIVER_NAME", "nvidia")
 hl.env("__GLX_VENDOR_LIBRARY_NAME", "nvidia")
-hl.env("LIBVA_DRIVER_NAME", "nvidia")
+hl.env("WLR_NO_HARDWARE_CURSORS", "1")
 -----------------------
 ----- PERMISSIONS -----
 -----------------------
@@ -268,6 +255,7 @@ local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 -- Example binds, see https://wiki.hypr.land/Configuring/Basics/Binds/ for more
 hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd(terminal))
 local closeWindowBind = hl.bind(mainMod .. " + Q", hl.dsp.window.close())
+local closeWindowBind = hl.bind(mainMod .. " + CTRL + Q", hl.dsp.exec_cmd("uwsm app -- ~/.config/wlogout/launch.sh"))
 
 hl.bind(mainMod .. " + M", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
