@@ -38,6 +38,23 @@ hl.monitor({
 	scale = "auto",
 })
 
+-- Virtual display for mirrorling (`mirrorling monitor virtual`): a headless
+-- output created at login by autostart.lua and cast to the TV, so workspace 6
+-- can live on the TV while the laptop keeps its own workspaces. auto-right
+-- keeps it out of eDP-1's slot: it takes the free slot next to the laptop and
+-- slides right when HDMI is connected. Position/scale are irrelevant to the
+-- stream, which captures the output's 1920x1080 pixels.
+hl.monitor({
+	output = "mirrorling",
+	mode = "1920x1080@60",
+	position = "auto-right",
+	scale = 1,
+})
+
+-- The workspace the TV shows. persistent keeps it alive (and off eDP-1) even
+-- when empty or when the headless output is recreated mid-session.
+hl.workspace_rule({ workspace = "6", monitor = "mirrorling", persistent = true })
+
 -------------------------------
 ---- ENVIRONMENT VARIABLES ----
 -------------------------------
